@@ -1,4 +1,4 @@
-const CACHE_NAME = 'crinadesign-pwa-v2';
+const CACHE_NAME = 'crinadesign-pwa-v3';
 const urlsToCache = [
   '/',
   '/index.html',
@@ -9,6 +9,7 @@ const urlsToCache = [
 ];
 
 self.addEventListener('install', event => {
+  self.skipWaiting();
   event.waitUntil(
     caches.open(CACHE_NAME)
       .then(cache => {
@@ -22,42 +23,35 @@ self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET') return;
 
   event.respondWith(
-    caches.match(event.request)
-      .then(response => {
-        // Cache hit - return response
+    // Always fetch first to get the latest, fallback to cache if offline
+    fetch(event.request).then(response => {
+      // Check if valid response
+      if(!response || response.status !== 200 || response.type !== 'basic') {
+        return response;
+      }
+      
+      // Cache the fresh response
+      const responseToCache = response.clone();
+      caches.open(CACHE_NAME)
+        .then(cache => {
+          if(event.request.url.startsWith('http')) {
+            cache.put(event.request, responseToCache);
+          }
+        });
+        
+      return response;
+    }).catch(() => {
+      // If offline, try finding it in the cache
+      return caches.match(event.request).then(response => {
         if (response) {
           return response;
         }
-        
-        // Clone request
-        const fetchRequest = event.request.clone();
-
-        return fetch(fetchRequest).then(
-          response => {
-            // Check if valid response
-            if(!response || response.status !== 200 || response.type !== 'basic') {
-              return response;
-            }
-
-            // Clone response
-            const responseToCache = response.clone();
-
-            caches.open(CACHE_NAME)
-              .then(cache => {
-                if(event.request.url.startsWith('http')) {
-                  cache.put(event.request, responseToCache);
-                }
-              });
-
-            return response;
-          }
-        ).catch(() => {
-          // If offline and requesting an HTML page, fallback to index.html (for React Router)
-          if(event.request.mode === 'navigate') {
-            return caches.match('/index.html');
-          }
-        });
-      })
+        // If offline and request is a navigation page, fallback to index.html
+        if (event.request.mode === 'navigate') {
+          return caches.match('/index.html');
+        }
+      });
+    })
   );
 });
 
@@ -72,6 +66,6 @@ self.addEventListener('activate', event => {
           }
         })
       );
-    })
+    }).then(() => self.clients.claim())
   );
 });
