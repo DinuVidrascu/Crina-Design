@@ -37,16 +37,21 @@ const ProjectList = () => (
         My Projects
       </motion.h1>
 
-      <motion.div
-        variants={itemVariants}
-        className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-8"
-      >
-        {projects.map((project) => (
-          <motion.div key={project.slug} variants={itemVariants} whileHover={{ scale: 1.03 }}>
+      <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-8">
+        {projects.map((project, idx) => (
+          <motion.div 
+            key={project.slug} 
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.1 }}
+            variants={itemVariants}
+            transition={{ duration: 0.5, delay: (idx % 3) * 0.15 }}
+            whileHover={{ scale: 1.03 }}
+          >
             <ProjectCard project={project} />
           </motion.div>
         ))}
-      </motion.div>
+      </div>
     </motion.section>
 
     <Footer />

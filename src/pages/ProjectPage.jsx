@@ -56,8 +56,8 @@ const galleryVariants = {
 };
 
 const itemVariants = {
-  hidden: { opacity: 0, y: -20 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.3, ease: 'easeOut' } }
+  hidden: { opacity: 0, y: 30 },
+  visible: { opacity: 1, y: 0 }
 };
 
 const ProjectPage = () => {
@@ -132,19 +132,22 @@ const ProjectPage = () => {
           )}
 
           {/* Animated gallery */}
-          <motion.div 
-            variants={galleryVariants} 
-            initial="hidden" 
-            animate="visible"
-            className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-6"
-          >
+          <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-6">
             {project.images.map((src, idx) => (
-              <motion.div key={idx} variants={itemVariants} className="relative w-full h-full">
+              <motion.div 
+                key={idx} 
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true, amount: 0.05 }}
+                variants={itemVariants}
+                transition={{ duration: 0.5, delay: (idx % 4) * 0.1 }}
+                className="relative w-full h-full"
+              >
                 <LazyImage src={src} alt={`${project.title} - Imaginea ${idx + 1}`} onClick={() => { setPhotoIndex(idx); setIsOpen(true); }} />
                 {project.imageTitles?.[idx] && <p className="text-sm text-center mt-2 text-gray-300">{project.imageTitles[idx]}</p>}
               </motion.div>
             ))}
-          </motion.div>
+          </div>
 
           {/* Modal lightbox */}
           <Modal isOpen={isOpen} onRequestClose={closeModal} style={customStyles} shouldCloseOnOverlayClick>
