@@ -11,7 +11,6 @@ const projects = [
    {
       title: "VD-38 Interior",
       slug: "vd-38-interior-2024",
-      description: "Design interior premium cu o abordare minimalistă, care pune accent pe linii curate, finisaje fine, materiale sustenabile și o tranziție subtilă între spații pentru a oferi o atmosferă relaxantă.",
       loading: "lazy",
       cover: Project1,
       images: [
@@ -103,7 +102,6 @@ const projects = [
    {
       title: "Monochrome Interior",
       slug: "monochrome-interior-2024",
-      description: "Un spațiu urban sofisticat definit printr-o paletă cromatică tip monocrom, folosind inteligent tonurile de gri și contrastul mat/lucios pentru un aer contemporan.",
       cover: Project3,
       images: [
          "/project/monochrome-interior-2024/1.webp",
@@ -120,7 +118,6 @@ const projects = [
    {
       title: "AP-1243",
       slug: "ap-1243-2023",
-      description: "Reamenajare tip apartament contemporan spațios, cu organizare eficientă a mobilierului, dressing-uri invizibile și corpuri de iluminat arhitecturale perfect integrate.",
       cover: Project4,
       images: [
          "/project/ap-1243-2023/1.webp",
@@ -161,7 +158,6 @@ const projects = [
    {
       title: "Prisacary Salon",
       slug: "prisacary-2024",
-      description: "Proiect de design rafinat axat pe texturi lemnoase calde și elemente de decor customizate, o adevărată oază de echilibru și confort termic și vizual.",
       cover: Project5,
       images: [
          "/project/prisacary-2024/1.webp",
@@ -186,7 +182,6 @@ const projects = [
    {
       title: "Riviera Apartment Nice",
       slug: "riviera-apartment-nice-2025",
-      description: "Un retreat luxos pe superba Coastă de Azur, cu un design ce captează spiritul mediteranean: spații deschise, briză marină, un peisaj fabulos și nuanțe calde specifice zonei.",
       cover: Project6,
       images: [
          "/project/riviera-apartment-nice-2025/1.webp",
@@ -217,7 +212,6 @@ const projects = [
    {
       title: "DS Moscow",
       slug: "ds-moscow",
-      description: "O fuziune captivantă de stiluri luxuriante și eleganță brutalistă, incluzând panouri generoase și o geometrie îndrăzneață cu materiale exclusiviste potrivite mediului rece.",
       cover: Project7,
       images: [
          "/project/ds-moscow/1.webp",
@@ -231,7 +225,6 @@ const projects = [
    {
       title: "SG Exterior",
       slug: "sg-exterior-2023",
-      description: "Amenajare exterioară modernă, o terasă generoasă care fluidizează trecerea de la spațiul locativ la ecosistemul exterior, utilizând piatră naturală și o cromatică relaxată.",
       cover: Project8,
       images: [
          "/project/sg-exterior-2023/1.webp",

@@ -4,7 +4,6 @@ import { motion } from 'framer-motion';
 import projects from '../data/projects';
 import Footer from '../components/Footer';
 import Modal from 'react-modal';
-import Masonry from 'react-masonry-css';
 
 Modal.setAppElement('#root');
 
@@ -41,9 +40,7 @@ const LazyImage = ({ src, alt, onClick }) => {
           loading="lazy"
           onLoad={() => setLoaded(true)}
           onClick={onClick}
-          className={
-            `w-full h-auto rounded-xl cursor-pointer transition-all duration-300 transform hover:scale-105 hover:shadow-xl ${loaded ? 'filter-none' : 'blur-lg'}`
-          }
+          className={`w-full h-64 md:h-80 object-cover rounded-xl cursor-pointer transition-all duration-300 transform hover:scale-105 hover:shadow-xl ${loaded ? 'filter-none' : 'blur-lg'}`}
         />
       )}
     </div>
@@ -135,20 +132,18 @@ const ProjectPage = () => {
           )}
 
           {/* Animated gallery */}
-          <motion.div variants={galleryVariants} initial="hidden" animate="visible">
-            <Masonry
-              breakpointCols={{ default: 4, 1100: 3, 700: 2, 500: 1 }}
-              className="flex w-full"
-              columnClassName="masonry-column"
-              style={{ display: 'flex', gap: '16px', justifyContent: 'center' }}
-            >
-              {project.images.map((src, idx) => (
-                <motion.div key={idx} variants={itemVariants} className="relative">
-                  <LazyImage src={src} alt={`${project.title} - Imaginea ${idx + 1}`} onClick={() => { setPhotoIndex(idx); setIsOpen(true); }} />
-                  <p className="text-sm text-center mt-2 text-gray-300">{project.imageTitles?.[idx]}</p>
-                </motion.div>
-              ))}
-            </Masonry>
+          <motion.div 
+            variants={galleryVariants} 
+            initial="hidden" 
+            animate="visible"
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"
+          >
+            {project.images.map((src, idx) => (
+              <motion.div key={idx} variants={itemVariants} className="relative w-full h-full">
+                <LazyImage src={src} alt={`${project.title} - Imaginea ${idx + 1}`} onClick={() => { setPhotoIndex(idx); setIsOpen(true); }} />
+                {project.imageTitles?.[idx] && <p className="text-sm text-center mt-2 text-gray-300">{project.imageTitles[idx]}</p>}
+              </motion.div>
+            ))}
           </motion.div>
 
           {/* Modal lightbox */}
