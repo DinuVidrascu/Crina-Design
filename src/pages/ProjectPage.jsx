@@ -40,7 +40,7 @@ const LazyImage = ({ src, alt, onClick }) => {
           loading="lazy"
           onLoad={() => setLoaded(true)}
           onClick={onClick}
-          className={`w-full h-64 md:h-80 object-cover rounded-xl cursor-pointer transition-all duration-300 transform hover:scale-105 hover:shadow-xl ${loaded ? 'filter-none' : 'blur-lg'}`}
+          className={`w-full h-32 sm:h-64 md:h-80 object-cover rounded-xl cursor-pointer transition-all duration-300 transform hover:scale-105 hover:shadow-xl ${loaded ? 'filter-none' : 'blur-lg'}`}
         />
       )}
     </div>
@@ -136,7 +136,7 @@ const ProjectPage = () => {
             variants={galleryVariants} 
             initial="hidden" 
             animate="visible"
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"
+            className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-6"
           >
             {project.images.map((src, idx) => (
               <motion.div key={idx} variants={itemVariants} className="relative w-full h-full">

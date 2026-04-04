@@ -39,7 +39,7 @@ const ProjectList = () => (
 
       <motion.div
         variants={itemVariants}
-        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8"
+        className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-8"
       >
         {projects.map((project) => (
           <motion.div key={project.slug} variants={itemVariants} whileHover={{ scale: 1.03 }}>
