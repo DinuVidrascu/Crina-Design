@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import emailjs from 'emailjs-com'; // importăm pachetul EmailJS
+import emailjs from 'emailjs-com';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 
@@ -14,22 +14,22 @@ const Contact = () => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    
-    // Trimite emailul prin EmailJS
+
+    // Send email via EmailJS
     emailjs
       .send(
-        'service_p0lw725',        // Service ID pe care l-ai obținut din dashboard-ul EmailJS
-        'template_pta45p3',       // Template ID (template-ul pentru email)
-        form,                // Datele formularului
-        'P4PxYbE_uSYZAr7T-'            // User ID (l-ai obținut din contul tău EmailJS)
+        process.env.REACT_APP_EMAILJS_SERVICE_ID,
+        process.env.REACT_APP_EMAILJS_TEMPLATE_ID,
+        form,
+        process.env.REACT_APP_EMAILJS_USER_ID
       )
       .then(
         (response) => {
-          console.log('Succes!', response);
-          setMessageSent(true); // Setează mesajul de succes
-          setForm({ name: '', email: '', message: '' }); // Reset formularul
+          console.log('Success!', response);
+          setMessageSent(true);
+          setForm({ name: '', email: '', message: '' });
           setTimeout(() => {
-            setMessageSent(false); // Ascunde mesajul de succes după 3 secunde
+            setMessageSent(false);
           }, 2000);
         },
         (error) => {

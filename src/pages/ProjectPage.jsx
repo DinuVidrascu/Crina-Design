@@ -8,7 +8,7 @@ import Masonry from 'react-masonry-css';
 
 Modal.setAppElement('#root');
 
-// LazyImage cu efect de blur până la încărcare
+// LazyImage with blur effect until loaded
 const LazyImage = ({ src, alt, onClick }) => {
   const [isVisible, setIsVisible] = useState(false);
   const [loaded, setLoaded] = useState(false);
@@ -50,7 +50,7 @@ const LazyImage = ({ src, alt, onClick }) => {
   );
 };
 
-// Variants pentru gallery motion mai rapid, de sus în jos
+// Gallery motion variants
 const galleryVariants = {
   hidden: {},
   visible: {
@@ -69,18 +69,10 @@ const ProjectPage = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [photoIndex, setPhotoIndex] = useState(0);
   const [zoomed, setZoomed] = useState(false);
-  const [pageLoading, setPageLoading] = useState(true);
-
   // Scroll to top on mount or slug change
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [slug]);
-
-  // Show loading overlay for 3s
-  useEffect(() => {
-    const timer = setTimeout(() => setPageLoading(false), 3000);
-    return () => clearTimeout(timer);
-  }, []);
 
   // Disable background scroll when modal open
   useEffect(() => {
@@ -103,11 +95,7 @@ const ProjectPage = () => {
   if (!project) return <div>Proiectul nu a fost găsit.</div>;
 
   const scrollToTop = () => {
-    const interval = setInterval(() => {
-      const pos = window.scrollY;
-      if (pos <= 0) clearInterval(interval);
-      window.scrollTo(0, pos - 20);
-    }, 16);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const customStyles = {
@@ -119,13 +107,6 @@ const ProjectPage = () => {
 
   return (
     <>
-      {/* Loading overlay */}
-      {pageLoading && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#1f1f1f]">
-          <div className="animate-spin rounded-full h-16 w-16 border-4 border-t-transparent border-white"></div>
-        </div>
-      )}
-
       {/* Main content */}
       <div className="bg-[#1f1f1f] text-white min-h-screen">
         {/* Back link */}
@@ -150,7 +131,7 @@ const ProjectPage = () => {
           )}
 
           {/* Animated gallery */}
-          <motion.div variants={galleryVariants} initial="hidden" animate={pageLoading ? 'hidden' : 'visible'}>
+          <motion.div variants={galleryVariants} initial="hidden" animate="visible">
             <Masonry
               breakpointCols={{ default: 4, 1100: 3, 700: 2, 500: 1 }}
               className="flex w-full"

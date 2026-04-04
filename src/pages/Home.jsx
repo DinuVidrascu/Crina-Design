@@ -2,7 +2,7 @@ import React from 'react';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import { motion } from 'framer-motion';
-import HeroImg from '../img/hero-img.png';
+import HeroImg from '../img/hero-img.webp';
 import { Link } from 'react-router-dom';
 
 const containerVariants = {
@@ -66,6 +66,7 @@ const Home = () => {
             <motion.img
               src={HeroImg}
               alt="Crina Vidrascu"
+              loading="lazy"
               className="w-full max-w-lg"
               whileHover={{ scale: 1.05 }}
               transition={{ duration: 0.4 }}
