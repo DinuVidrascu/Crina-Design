@@ -65,7 +65,11 @@ const itemVariants = {
 
 const ProjectPage = () => {
   const { slug } = useParams();
-  const project = projects.find((p) => p.slug === slug);
+  const projectIndex = projects.findIndex((p) => p.slug === slug);
+  const project = projects[projectIndex];
+  
+  const prevProject = projects[(projectIndex - 1 + projects.length) % projects.length];
+  const nextProject = projects[(projectIndex + 1) % projects.length];
   const [isOpen, setIsOpen] = useState(false);
   const [photoIndex, setPhotoIndex] = useState(0);
   const [zoomed, setZoomed] = useState(false);
@@ -140,7 +144,7 @@ const ProjectPage = () => {
             >
               {project.images.map((src, idx) => (
                 <motion.div key={idx} variants={itemVariants} className="relative">
-                  <LazyImage src={src} alt={`Project ${idx + 1}`} onClick={() => { setPhotoIndex(idx); setIsOpen(true); }} />
+                  <LazyImage src={src} alt={`${project.title} - Imaginea ${idx + 1}`} onClick={() => { setPhotoIndex(idx); setIsOpen(true); }} />
                   <p className="text-sm text-center mt-2 text-gray-300">{project.imageTitles?.[idx]}</p>
                 </motion.div>
               ))}
@@ -152,13 +156,35 @@ const ProjectPage = () => {
             <div onClick={(e) => e.target === e.currentTarget && closeModal()} className="relative w-full h-screen flex items-center justify-center">
               <button onClick={closeModal} className="absolute top-6 right-8 text-4xl text-white hover:opacity-100 z-30">&times;</button>
               <button onClick={(e) => { e.stopPropagation(); setPhotoIndex((photoIndex - 1 + project.images.length) % project.images.length); }} className="absolute left-4 top-1/2 transform -translate-y-1/2 text-white text-4xl bg-black/50 p-3 rounded-full hover:bg-black/70 z-30">&#8592;</button>
-              <img src={project.images[photoIndex]} alt={`Project ${photoIndex + 1}`} loading="lazy" className={`max-h-full w-auto mx-auto rounded-xl transition-transform duration-300 ${zoomed ? 'scale-150' : ''}`} onClick={(e) => { e.stopPropagation(); setZoomed(!zoomed); }} />
+              <img src={project.images[photoIndex]} alt={`${project.title} - Imaginea ${photoIndex + 1}`} loading="lazy" className={`max-h-full w-auto mx-auto rounded-xl transition-transform duration-300 ${zoomed ? 'scale-150' : ''}`} onClick={(e) => { e.stopPropagation(); setZoomed(!zoomed); }} />
               <button onClick={(e) => { e.stopPropagation(); setPhotoIndex((photoIndex + 1) % project.images.length); }} className="absolute right-4 top-1/2 transform -translate-y-1/2 text-white text-4xl bg-black/50 p-3 rounded-full hover:bg-black/70 z-30">&#8594;</button>
               {project.imageTitles?.[photoIndex] && <p className="absolute bottom-8 w-full text-center text-sm text-white">{project.imageTitles[photoIndex]}</p>}
             </div>
           </Modal>
         </div>
 
+        {/* Project Navigation */}
+        <div className="max-w-6xl mx-auto px-8 mb-16 flex flex-col sm:flex-row justify-between items-center border-t border-gray-700 pt-8 gap-4">
+          <Link to={`/project/${prevProject?.slug}`} className="group flex items-center justify-between sm:justify-start gap-4 w-full sm:w-auto p-4 bg-[#2b2b2b] hover:bg-[#3a3a3a] rounded-xl transition-all duration-300 shadow-md hover:shadow-xl">
+            <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 text-gray-400 group-hover:-translate-x-1 group-hover:text-white transition-all order-1 sm:order-none" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 19l-7-7 7-7" />
+            </svg>
+            <div className="flex flex-col text-right sm:text-left order-2 sm:order-none flex-grow">
+              <span className="text-xs text-gray-400 uppercase tracking-wider mb-1 font-semibold">Proiectul Anterior</span>
+              <span className="font-bold text-gray-200 group-hover:text-white transition-colors truncate max-w-[200px] sm:max-w-xs">{prevProject?.title}</span>
+            </div>
+          </Link>
+
+          <Link to={`/project/${nextProject?.slug}`} className="group flex items-center justify-between sm:justify-end gap-4 w-full sm:w-auto p-4 bg-[#2b2b2b] hover:bg-[#3a3a3a] rounded-xl transition-all duration-300 shadow-md hover:shadow-xl">
+            <div className="flex flex-col text-left sm:text-right flex-grow">
+              <span className="text-xs text-gray-400 uppercase tracking-wider mb-1 font-semibold">Proiectul Următor</span>
+              <span className="font-bold text-gray-200 group-hover:text-white transition-colors truncate max-w-[200px] sm:max-w-xs">{nextProject?.title}</span>
+            </div>
+            <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 text-gray-400 group-hover:translate-x-1 group-hover:text-white transition-all" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7" />
+            </svg>
+          </Link>
+        </div>
         {/* Scroll to top button */}
         <motion.button onClick={scrollToTop} initial={{ opacity: 1 }} animate={{ opacity: 1 }} transition={{ duration: 1 }} className="fixed bottom-8 right-8 p-4 rounded-full bg-gradient-to-r from-[#2b2b2b] to-[#3a3a3a] backdrop-blur-md text-white shadow-xl hover:scale-110 transition-transform duration-300">
           <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
