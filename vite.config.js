@@ -9,8 +9,5 @@ export default defineConfig({
     port: 3000,
     open: true,
   },
-  // Vercel se obișnuise cu folderul "build" în loc de "dist" de la vechiul CRA
-  build: {
-    outDir: 'build'
-  }
+
 });
