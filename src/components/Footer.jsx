@@ -1,9 +1,11 @@
 import React from 'react';
 import { FaInstagram, FaBehance, } from 'react-icons/fa';
 import { useI18n } from '../i18n';
+import { EMAIL, composeUrl, usesMailApp } from '../utils/email';
 
 const Footer = () => {
   const { t } = useI18n();
+  const emailTarget = usesMailApp() ? {} : { target: '_blank', rel: 'noopener noreferrer' };
 
   return (
     <footer className="bg-[#1f1f1f] text-gray-300 py-6 mt-12">
@@ -34,7 +36,7 @@ const Footer = () => {
         {/* Contact info */}
         <div className="flex flex-col md:flex-row text-sm leading-relaxed md:space-x-6 text-center md:text-left">
           <p>
-            {t.footer.email}: <a href="mailto:crinavidrascu1907@gmail.com" className="hover:text-white">crinavidrascu1907@gmail.com</a>
+            {t.footer.email}: <a href={composeUrl()} {...emailTarget} className="hover:text-white">{EMAIL}</a>
           </p>
           <p>
             {t.footer.phone}: <a href="tel:+37360535665" className="hover:text-white">+373 60 535 665</a>

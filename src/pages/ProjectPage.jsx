@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import projects from '../data/projects';
+import ProjectDetails from '../components/ProjectDetails';
 import Footer from '../components/Footer';
 import { useI18n } from '../i18n';
 import usePageMeta from '../i18n/usePageMeta';
@@ -147,9 +148,10 @@ const ProjectPage = () => {
 
         {/* Title & description */}
         <div className="p-8 max-w-6xl mx-auto">
-          <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }} className="text-4xl font-bold mb-6 text-center text-gray-100">
+          <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }} className="text-4xl font-bold mb-3 text-center text-gray-100">
             {project.title}
           </motion.h1>
+          <ProjectDetails project={project} className="justify-center gap-x-5 gap-y-1 mb-8" />
           {project.description && (
             <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.2 }} className="text-lg text-gray-400 mb-8">
               {project.description}

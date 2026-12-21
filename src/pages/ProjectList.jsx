@@ -32,7 +32,7 @@ const ProjectList = () => {
       initial="hidden"
       animate="visible"
       variants={containerVariants}
-      className="flex-grow p-8 max-w-6xl mx-auto"
+      className="flex-grow w-full px-4 py-8 sm:p-8 max-w-6xl mx-auto"
     >
       <motion.h1
         variants={itemVariants}
@@ -41,7 +41,7 @@ const ProjectList = () => {
         {t.portfolio.heading}
       </motion.h1>
 
-      <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-8">
+      <div className="grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-8 sm:gap-y-12">
         {projects.map((project, idx) => (
           <motion.div 
             key={project.slug} 
@@ -49,8 +49,7 @@ const ProjectList = () => {
             whileInView="visible"
             viewport={{ once: true, amount: 0.1 }}
             variants={itemVariants}
-            transition={{ duration: 0.5, delay: (idx % 3) * 0.15 }}
-            whileHover={{ scale: 1.03 }}
+            transition={{ duration: 0.5, delay: (idx % 2) * 0.15 }}
           >
             <ProjectCard project={project} />
           </motion.div>

@@ -19,7 +19,7 @@ self.addEventListener('install', event => {
 });
 
 self.addEventListener('fetch', event => {
-  // Return early if not a GET request (e.g., POST for EmailJS)
+  // Return early if not a GET request
   if (event.request.method !== 'GET') return;
 
   event.respondWith(
