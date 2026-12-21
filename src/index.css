@@ -4,6 +4,13 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Always reserve the scrollbar's space, so the page doesn't shift sideways
+   between long and short pages */
+html {
+  scrollbar-gutter: stable;
+  background-color: #1f1c1b;
+}
+
 body {
   @apply font-montserrat;
 }

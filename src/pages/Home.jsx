@@ -1,9 +1,16 @@
 import React from 'react';
-import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
+import { useI18n } from '../i18n';
+import usePageMeta from '../i18n/usePageMeta';
 import { motion } from 'framer-motion';
 import HeroImg from '../img/hero-img.webp';
 import { Link } from 'react-router-dom';
+import ProjectCard from '../components/ProjectCard';
+import projects from '../data/projects';
+
+// Projects shown on the home page, in this order
+const FEATURED = ['riviera-apartment-nice-2025', 'vd-38-interior-2024', 'monochrome-interior-2024'];
+const featuredProjects = FEATURED.map((slug) => projects.find((p) => p.slug === slug)).filter(Boolean);
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -19,13 +26,16 @@ const itemVariants = {
 };
 
 const Home = () => {
+  const { t, to } = useI18n();
+  usePageMeta({ title: t.home.metaTitle, description: t.home.metaDescription });
+
   return (
-    <div className="bg-[#1F1C1B] text-white min-h-screen flex flex-col overflow-hidden">
-      <Navbar />
+    <div className="bg-[#1F1C1B] text-white flex-grow flex flex-col overflow-hidden">
 
       {/* Hero Section */}
-      <section className="flex-grow flex items-center justify-center px-6 md:px-16 py-20">
-        <div className="max-w-6xl mx-auto flex flex-col-reverse md:flex-row items-center gap-12">
+      <main className="flex-grow">
+      <section className="py-12">
+        <div className="max-w-6xl mx-auto px-6 flex flex-col-reverse md:flex-row items-center gap-12">
           
           {/* TEXT */}
           <motion.div
@@ -36,22 +46,22 @@ const Home = () => {
           >
             <motion.h1
               variants={itemVariants}
-              className="text-4xl md:text-5xl font-extrabold mb-4 bg-clip-text text-transparent bg-gradient-to-r from-gray-100 to-gray-300"
+              className="text-4xl md:text-5xl font-extrabold mb-2 pb-[0.2em] bg-clip-text text-transparent bg-gradient-to-r from-gray-100 to-gray-300"
             >
-              Vidrascu Crina
+              Vidrașcu Crina
             </motion.h1>
             <motion.p
               variants={itemVariants}
               className="text-base md:text-base mb-6 leading-relaxed"
             >
-              I'm an interior designer with a passion for creating spaces that are not only beautiful, but also deeply functional and meaningful. My design approach combines creativity with a strong focus on my clients' unique needs and lifestyles. <br /> Take a look through my portfolio and discover how design can elevate everyday living.
+              {t.home.intro} <br /> {t.home.invite}
             </motion.p>
             <motion.div variants={itemVariants}>
               <Link
-                to="/proiecte"
+                to={to('/proiecte')}
                 className="inline-block px-8 py-3 bg-[#1f1f1f] rounded-full font-semibold text-white hover:opacity-60 transition border"
               >
-                View Projects
+                {t.home.cta}
               </Link>
             </motion.div>
           </motion.div>
@@ -65,7 +75,7 @@ const Home = () => {
           >
             <motion.img
               src={HeroImg}
-              alt="Crina Vidrascu"
+              alt="Crina Vidrașcu"
               loading="lazy"
               className="w-full max-w-lg"
               whileHover={{ scale: 1.05 }}
@@ -74,6 +84,27 @@ const Home = () => {
           </motion.div>
         </div>
       </section>
+
+      {/* Selected work */}
+      <section aria-labelledby="featured-heading" className="max-w-6xl mx-auto px-6 pt-4 pb-12">
+        <h2 id="featured-heading" className="text-3xl font-extrabold mb-8 text-gray-100 text-center md:text-left">
+          {t.home.featured}
+        </h2>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {featuredProjects.map((project) => (
+            <ProjectCard key={project.slug} project={project} large />
+          ))}
+        </div>
+        <div className="mt-10 text-center">
+          <Link
+            to={to('/proiecte')}
+            className="inline-block px-8 py-3 bg-[#1f1f1f] rounded-full font-semibold text-white hover:opacity-60 transition border"
+          >
+            {t.home.allProjects}
+          </Link>
+        </div>
+      </section>
+      </main>
 
       <Footer />
     </div>

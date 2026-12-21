@@ -1,15 +1,18 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
+import { useI18n } from '../i18n';
+import usePageMeta from '../i18n/usePageMeta';
 
 const NotFound = () => {
-  return (
-    <div className="bg-[#1F1C1B] text-white min-h-screen flex flex-col">
-      <Navbar />
+  const { t, to } = useI18n();
+  usePageMeta({ title: t.notFound.metaTitle, notFound: true });
 
-      <div className="flex-grow flex items-center justify-center px-6">
+  return (
+    <div className="bg-[#1F1C1B] text-white flex-grow flex flex-col">
+
+      <main className="flex-grow flex items-center justify-center px-6">
         <motion.div
           className="text-center"
           initial={{ opacity: 0, y: 30 }}
@@ -33,16 +36,16 @@ const NotFound = () => {
             animate={{ opacity: 1 }}
             transition={{ delay: 0.2, duration: 0.5 }}
           >
-            Pagina nu a fost găsită.
+            {t.notFound.heading}
           </motion.p>
 
           <motion.p
-            className="text-sm text-gray-500 mb-10"
+            className="text-sm text-gray-400 mb-10"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.35, duration: 0.5 }}
           >
-            URL-ul accesat nu există. Poate a fost mutat sau șters.
+            {t.notFound.text}
           </motion.p>
 
           {/* Back home button */}
@@ -52,14 +55,14 @@ const NotFound = () => {
             transition={{ delay: 0.5, duration: 0.4 }}
           >
             <Link
-              to="/"
+              to={to('/')}
               className="inline-block px-8 py-3 bg-[#2b2b2b] border border-gray-600 rounded-full font-semibold text-white hover:bg-[#3a3a3a] hover:border-gray-400 transition-all duration-300"
             >
-              ← Înapoi acasă
+              ← {t.notFound.back}
             </Link>
           </motion.div>
         </motion.div>
-      </div>
+      </main>
 
       <Footer />
     </div>
