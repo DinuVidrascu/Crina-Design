@@ -34,8 +34,8 @@ const Home = () => {
 
       {/* Hero Section */}
       <main className="flex-grow">
-      <section className="py-12">
-        <div className="max-w-6xl mx-auto px-6 flex flex-col-reverse md:flex-row items-center gap-12">
+      <section className="py-6">
+        <div className="max-w-6xl mx-auto px-6 flex flex-col-reverse md:flex-row items-center gap-4 md:gap-12">
           
           {/* TEXT */}
           <motion.div
@@ -73,11 +73,12 @@ const Home = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6}}
           >
+            {/* The square crop hides the empty strip at the bottom of the file;
+                the vh limit keeps the projects in view on low screens */}
             <motion.img
               src={HeroImg}
               alt="Crina Vidrașcu"
-              loading="lazy"
-              className="w-full max-w-lg"
+              className="w-full max-w-[17rem] md:max-w-[min(32rem,56vh)] aspect-square object-cover object-top"
               whileHover={{ scale: 1.05 }}
               transition={{ duration: 0.4 }}
             />
@@ -87,7 +88,7 @@ const Home = () => {
 
       {/* Selected work */}
       <section aria-labelledby="featured-heading" className="max-w-6xl mx-auto px-6 pt-4 pb-12">
-        <h2 id="featured-heading" className="text-3xl sm:text-4xl font-medium mb-8 text-gray-100 text-center md:text-left">
+        <h2 id="featured-heading" className="text-3xl sm:text-4xl font-medium mb-6 text-gray-100 text-center md:text-left">
           {t.home.featured}
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
