@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { FaTelegramPlane, FaViber, FaWhatsapp } from 'react-icons/fa';
 import { SiGmail } from 'react-icons/si';
@@ -9,12 +10,13 @@ import { composeUrl, usesMailApp } from '../utils/email';
 
 // Used for WhatsApp, Viber and Telegram
 const CHAT_NUMBER = '37360535665'; // international format, digits only
-const CHAT_BUTTON = 'w-full py-3 flex justify-center items-center gap-2 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-gray-500 to-gray-600 hover:opacity-90 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-white';
+const CHAT_BUTTON = 'btn w-full !px-3 text-sm';
 
 const Contact = () => {
   const { t } = useI18n();
   usePageMeta({ title: t.contact.metaTitle, description: t.contact.metaDescription });
-  const [form, setForm] = useState({ name: '', message: '' });
+  const location = useLocation(); // a package chosen on the Services page fills in the message
+  const [form, setForm] = useState({ name: '', message: location.state?.message ?? '' });
   const [textCopied, setTextCopied] = useState(false);
 
   const handleChange = (e) => {
@@ -61,7 +63,7 @@ const Contact = () => {
           transition={{ duration: 0.5, ease: 'easeOut' }}
         >
           <motion.h1
-            className="text-4xl font-extrabold mb-4 pb-[0.2em] text-center bg-clip-text text-transparent bg-gradient-to-r from-gray-400 to-gray-200"
+            className="text-3xl sm:text-4xl text-balance font-medium mb-4 pb-[0.2em] text-center bg-clip-text text-transparent bg-gradient-to-r from-gray-100 to-gray-200"
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2, duration: 0.5, ease: 'easeOut' }}
@@ -86,7 +88,7 @@ const Contact = () => {
                 value={form.name}
                 onChange={handleChange}
                 required
-                className="w-full bg-transparent border border-gray-600 rounded-xl px-4 py-3 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-gray-200 transition"
+                className="w-full bg-transparent border border-gray-600 rounded-xl px-4 py-3 text-white placeholder-gray-400 focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition"
                 placeholder={t.contact.namePlaceholder}
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
@@ -104,7 +106,7 @@ const Contact = () => {
                 value={form.message}
                 onChange={handleChange}
                 required
-                className="w-full bg-transparent border border-gray-600 rounded-xl px-4 py-3 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-gray-200 transition resize-none"
+                className="w-full bg-transparent border border-gray-600 rounded-xl px-4 py-3 text-white placeholder-gray-400 focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition resize-none"
                 placeholder={t.contact.messagePlaceholder}
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}

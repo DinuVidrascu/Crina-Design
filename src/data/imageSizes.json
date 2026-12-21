@@ -1,0 +1,585 @@
+{
+  "/project/ap-1243-2023/1.webp": {
+    "ratio": 0.6667
+  },
+  "/project/ap-1243-2023/10.webp": {
+    "ratio": 0.6667
+  },
+  "/project/ap-1243-2023/11.webp": {
+    "ratio": 1.5,
+    "large": true
+  },
+  "/project/ap-1243-2023/12.webp": {
+    "ratio": 0.6667
+  },
+  "/project/ap-1243-2023/13.webp": {
+    "ratio": 0.6667
+  },
+  "/project/ap-1243-2023/14.webp": {
+    "ratio": 0.6667
+  },
+  "/project/ap-1243-2023/15.webp": {
+    "ratio": 1.5,
+    "large": true
+  },
+  "/project/ap-1243-2023/16.webp": {
+    "ratio": 0.6667
+  },
+  "/project/ap-1243-2023/17.webp": {
+    "ratio": 0.6667
+  },
+  "/project/ap-1243-2023/18.webp": {
+    "ratio": 1.5,
+    "large": true
+  },
+  "/project/ap-1243-2023/19.webp": {
+    "ratio": 0.6667
+  },
+  "/project/ap-1243-2023/2.webp": {
+    "ratio": 0.6667
+  },
+  "/project/ap-1243-2023/20.webp": {
+    "ratio": 0.6667
+  },
+  "/project/ap-1243-2023/21.webp": {
+    "ratio": 0.6667
+  },
+  "/project/ap-1243-2023/22.webp": {
+    "ratio": 0.6667
+  },
+  "/project/ap-1243-2023/23.webp": {
+    "ratio": 0.6667
+  },
+  "/project/ap-1243-2023/24.webp": {
+    "ratio": 0.6667
+  },
+  "/project/ap-1243-2023/25.webp": {
+    "ratio": 0.6667
+  },
+  "/project/ap-1243-2023/26.webp": {
+    "ratio": 0.6667
+  },
+  "/project/ap-1243-2023/27.webp": {
+    "ratio": 0.6667
+  },
+  "/project/ap-1243-2023/28.webp": {
+    "ratio": 0.6667
+  },
+  "/project/ap-1243-2023/29.webp": {
+    "ratio": 0.6667
+  },
+  "/project/ap-1243-2023/3.webp": {
+    "ratio": 0.6667
+  },
+  "/project/ap-1243-2023/30.webp": {
+    "ratio": 1.5,
+    "large": true
+  },
+  "/project/ap-1243-2023/31.webp": {
+    "ratio": 0.6667
+  },
+  "/project/ap-1243-2023/32.webp": {
+    "ratio": 0.6667
+  },
+  "/project/ap-1243-2023/33.webp": {
+    "ratio": 0.6667
+  },
+  "/project/ap-1243-2023/4.webp": {
+    "ratio": 0.6667
+  },
+  "/project/ap-1243-2023/5.webp": {
+    "ratio": 0.6667
+  },
+  "/project/ap-1243-2023/6.webp": {
+    "ratio": 0.6667
+  },
+  "/project/ap-1243-2023/7.webp": {
+    "ratio": 1.5,
+    "large": true
+  },
+  "/project/ap-1243-2023/8.webp": {
+    "ratio": 1.5,
+    "large": true
+  },
+  "/project/ap-1243-2023/9.webp": {
+    "ratio": 0.6667
+  },
+  "/project/ds-moscow/1.webp": {
+    "ratio": 0.6667,
+    "large": true
+  },
+  "/project/ds-moscow/2.webp": {
+    "ratio": 0.6667,
+    "large": true
+  },
+  "/project/ds-moscow/3.webp": {
+    "ratio": 0.6667,
+    "large": true
+  },
+  "/project/ds-moscow/4.webp": {
+    "ratio": 0.6667,
+    "large": true
+  },
+  "/project/ds-moscow/5.webp": {
+    "ratio": 0.6667,
+    "large": true
+  },
+  "/project/ds-moscow/6.webp": {
+    "ratio": 0.6667,
+    "large": true
+  },
+  "/project/monochrome-interior-2024/1.webp": {
+    "ratio": 1.4,
+    "large": true
+  },
+  "/project/monochrome-interior-2024/10.webp": {
+    "ratio": 1.3333,
+    "large": true
+  },
+  "/project/monochrome-interior-2024/11.webp": {
+    "ratio": 1.3333,
+    "large": true
+  },
+  "/project/monochrome-interior-2024/2.webp": {
+    "ratio": 0.8
+  },
+  "/project/monochrome-interior-2024/3.webp": {
+    "ratio": 1.4,
+    "large": true
+  },
+  "/project/monochrome-interior-2024/4.webp": {
+    "ratio": 1.4,
+    "large": true
+  },
+  "/project/monochrome-interior-2024/5.webp": {
+    "ratio": 0.8
+  },
+  "/project/monochrome-interior-2024/6.webp": {
+    "ratio": 1.3333,
+    "large": true
+  },
+  "/project/monochrome-interior-2024/7.webp": {
+    "ratio": 0.75
+  },
+  "/project/monochrome-interior-2024/8.webp": {
+    "ratio": 0.75
+  },
+  "/project/monochrome-interior-2024/9.webp": {
+    "ratio": 0.75
+  },
+  "/project/prisacary-2024/1.webp": {
+    "ratio": 1.5,
+    "large": true
+  },
+  "/project/prisacary-2024/10.webp": {
+    "ratio": 0.6667
+  },
+  "/project/prisacary-2024/11.webp": {
+    "ratio": 0.6667
+  },
+  "/project/prisacary-2024/12.webp": {
+    "ratio": 0.6667
+  },
+  "/project/prisacary-2024/13.webp": {
+    "ratio": 0.6667
+  },
+  "/project/prisacary-2024/14.webp": {
+    "ratio": 0.6667
+  },
+  "/project/prisacary-2024/15.webp": {
+    "ratio": 1.5,
+    "large": true
+  },
+  "/project/prisacary-2024/16.webp": {
+    "ratio": 0.6667
+  },
+  "/project/prisacary-2024/17.webp": {
+    "ratio": 0.6667
+  },
+  "/project/prisacary-2024/2.webp": {
+    "ratio": 1.5,
+    "large": true
+  },
+  "/project/prisacary-2024/3.webp": {
+    "ratio": 0.6667
+  },
+  "/project/prisacary-2024/4.webp": {
+    "ratio": 0.6667
+  },
+  "/project/prisacary-2024/5.webp": {
+    "ratio": 0.6667
+  },
+  "/project/prisacary-2024/6.webp": {
+    "ratio": 1.5,
+    "large": true
+  },
+  "/project/prisacary-2024/7.webp": {
+    "ratio": 0.6667
+  },
+  "/project/prisacary-2024/8.webp": {
+    "ratio": 0.6667
+  },
+  "/project/prisacary-2024/9.webp": {
+    "ratio": 0.6667
+  },
+  "/project/riviera-apartment-nice-2025/1.webp": {
+    "ratio": 1.3333,
+    "large": true
+  },
+  "/project/riviera-apartment-nice-2025/10.webp": {
+    "ratio": 0.75
+  },
+  "/project/riviera-apartment-nice-2025/11.webp": {
+    "ratio": 0.75
+  },
+  "/project/riviera-apartment-nice-2025/12.webp": {
+    "ratio": 1.3333,
+    "large": true
+  },
+  "/project/riviera-apartment-nice-2025/13.webp": {
+    "ratio": 0.75
+  },
+  "/project/riviera-apartment-nice-2025/14.webp": {
+    "ratio": 0.75
+  },
+  "/project/riviera-apartment-nice-2025/15.webp": {
+    "ratio": 0.75
+  },
+  "/project/riviera-apartment-nice-2025/16.webp": {
+    "ratio": 0.75
+  },
+  "/project/riviera-apartment-nice-2025/17.webp": {
+    "ratio": 0.75
+  },
+  "/project/riviera-apartment-nice-2025/18.webp": {
+    "ratio": 0.75
+  },
+  "/project/riviera-apartment-nice-2025/19.webp": {
+    "ratio": 0.75
+  },
+  "/project/riviera-apartment-nice-2025/2.webp": {
+    "ratio": 0.75
+  },
+  "/project/riviera-apartment-nice-2025/20.webp": {
+    "ratio": 0.75
+  },
+  "/project/riviera-apartment-nice-2025/21.webp": {
+    "ratio": 0.75
+  },
+  "/project/riviera-apartment-nice-2025/22.webp": {
+    "ratio": 0.75
+  },
+  "/project/riviera-apartment-nice-2025/23.webp": {
+    "ratio": 1.3333,
+    "large": true
+  },
+  "/project/riviera-apartment-nice-2025/3.webp": {
+    "ratio": 1.3333,
+    "large": true
+  },
+  "/project/riviera-apartment-nice-2025/4.webp": {
+    "ratio": 0.75
+  },
+  "/project/riviera-apartment-nice-2025/5.webp": {
+    "ratio": 0.75
+  },
+  "/project/riviera-apartment-nice-2025/6.webp": {
+    "ratio": 0.75
+  },
+  "/project/riviera-apartment-nice-2025/7.webp": {
+    "ratio": 0.75
+  },
+  "/project/riviera-apartment-nice-2025/8.webp": {
+    "ratio": 0.75
+  },
+  "/project/riviera-apartment-nice-2025/9.webp": {
+    "ratio": 0.75
+  },
+  "/project/sg-exterior-2023/1.webp": {
+    "ratio": 1.4,
+    "large": true
+  },
+  "/project/sg-exterior-2023/10.webp": {
+    "ratio": 1.4,
+    "large": true
+  },
+  "/project/sg-exterior-2023/11.webp": {
+    "ratio": 0.7143
+  },
+  "/project/sg-exterior-2023/12.webp": {
+    "ratio": 0.7143
+  },
+  "/project/sg-exterior-2023/13.webp": {
+    "ratio": 0.7143
+  },
+  "/project/sg-exterior-2023/2.webp": {
+    "ratio": 1.4,
+    "large": true
+  },
+  "/project/sg-exterior-2023/3.webp": {
+    "ratio": 0.8
+  },
+  "/project/sg-exterior-2023/4.webp": {
+    "ratio": 0.8
+  },
+  "/project/sg-exterior-2023/5.webp": {
+    "ratio": 0.8
+  },
+  "/project/sg-exterior-2023/6.webp": {
+    "ratio": 1.4,
+    "large": true
+  },
+  "/project/sg-exterior-2023/7.webp": {
+    "ratio": 1.4106,
+    "large": true
+  },
+  "/project/sg-exterior-2023/8.webp": {
+    "ratio": 0.8
+  },
+  "/project/sg-exterior-2023/9.webp": {
+    "ratio": 1.4,
+    "large": true
+  },
+  "/project/vd-38-exterior-2024/1.webp": {
+    "ratio": 1.5,
+    "large": true
+  },
+  "/project/vd-38-exterior-2024/10.webp": {
+    "ratio": 0.6667
+  },
+  "/project/vd-38-exterior-2024/11.webp": {
+    "ratio": 0.6667
+  },
+  "/project/vd-38-exterior-2024/12.webp": {
+    "ratio": 0.6667
+  },
+  "/project/vd-38-exterior-2024/13.webp": {
+    "ratio": 0.6667
+  },
+  "/project/vd-38-exterior-2024/14.webp": {
+    "ratio": 0.6667
+  },
+  "/project/vd-38-exterior-2024/15.webp": {
+    "ratio": 0.6667
+  },
+  "/project/vd-38-exterior-2024/16.webp": {
+    "ratio": 0.6667
+  },
+  "/project/vd-38-exterior-2024/17.webp": {
+    "ratio": 0.6667
+  },
+  "/project/vd-38-exterior-2024/18.webp": {
+    "ratio": 0.6667
+  },
+  "/project/vd-38-exterior-2024/19.webp": {
+    "ratio": 0.6667
+  },
+  "/project/vd-38-exterior-2024/2.webp": {
+    "ratio": 1.5,
+    "large": true
+  },
+  "/project/vd-38-exterior-2024/20.webp": {
+    "ratio": 0.6667
+  },
+  "/project/vd-38-exterior-2024/21.webp": {
+    "ratio": 0.6667
+  },
+  "/project/vd-38-exterior-2024/22.webp": {
+    "ratio": 0.6667
+  },
+  "/project/vd-38-exterior-2024/23.webp": {
+    "ratio": 0.6667
+  },
+  "/project/vd-38-exterior-2024/24.webp": {
+    "ratio": 0.6667
+  },
+  "/project/vd-38-exterior-2024/25.webp": {
+    "ratio": 0.6667
+  },
+  "/project/vd-38-exterior-2024/26.webp": {
+    "ratio": 0.6667
+  },
+  "/project/vd-38-exterior-2024/27.webp": {
+    "ratio": 0.6667
+  },
+  "/project/vd-38-exterior-2024/3.webp": {
+    "ratio": 0.6667
+  },
+  "/project/vd-38-exterior-2024/4.webp": {
+    "ratio": 0.6667
+  },
+  "/project/vd-38-exterior-2024/5.webp": {
+    "ratio": 1.5,
+    "large": true
+  },
+  "/project/vd-38-exterior-2024/6.webp": {
+    "ratio": 1.5,
+    "large": true
+  },
+  "/project/vd-38-exterior-2024/7.webp": {
+    "ratio": 0.6667
+  },
+  "/project/vd-38-exterior-2024/8.webp": {
+    "ratio": 0.6667
+  },
+  "/project/vd-38-exterior-2024/9.webp": {
+    "ratio": 0.6667
+  },
+  "/project/vd-38-interior-2024/1.webp": {
+    "ratio": 0.6667
+  },
+  "/project/vd-38-interior-2024/10.webp": {
+    "ratio": 0.6667
+  },
+  "/project/vd-38-interior-2024/11.webp": {
+    "ratio": 1.5,
+    "large": true
+  },
+  "/project/vd-38-interior-2024/12.webp": {
+    "ratio": 1.5,
+    "large": true
+  },
+  "/project/vd-38-interior-2024/13.webp": {
+    "ratio": 0.6667
+  },
+  "/project/vd-38-interior-2024/14.webp": {
+    "ratio": 0.6667
+  },
+  "/project/vd-38-interior-2024/15.webp": {
+    "ratio": 0.6667
+  },
+  "/project/vd-38-interior-2024/16.webp": {
+    "ratio": 0.6667
+  },
+  "/project/vd-38-interior-2024/17.webp": {
+    "ratio": 1.5,
+    "large": true
+  },
+  "/project/vd-38-interior-2024/18.webp": {
+    "ratio": 1.5,
+    "large": true
+  },
+  "/project/vd-38-interior-2024/19.webp": {
+    "ratio": 1.5,
+    "large": true
+  },
+  "/project/vd-38-interior-2024/2.webp": {
+    "ratio": 0.6667
+  },
+  "/project/vd-38-interior-2024/20.webp": {
+    "ratio": 0.6667
+  },
+  "/project/vd-38-interior-2024/21.webp": {
+    "ratio": 0.6667
+  },
+  "/project/vd-38-interior-2024/22.webp": {
+    "ratio": 1.5,
+    "large": true
+  },
+  "/project/vd-38-interior-2024/23.webp": {
+    "ratio": 0.6667
+  },
+  "/project/vd-38-interior-2024/24.webp": {
+    "ratio": 1.5,
+    "large": true
+  },
+  "/project/vd-38-interior-2024/25.webp": {
+    "ratio": 1.5,
+    "large": true
+  },
+  "/project/vd-38-interior-2024/26.webp": {
+    "ratio": 1.5,
+    "large": true
+  },
+  "/project/vd-38-interior-2024/27.webp": {
+    "ratio": 0.6667
+  },
+  "/project/vd-38-interior-2024/28.webp": {
+    "ratio": 0.6667
+  },
+  "/project/vd-38-interior-2024/29.webp": {
+    "ratio": 1.5,
+    "large": true
+  },
+  "/project/vd-38-interior-2024/3.webp": {
+    "ratio": 0.6667
+  },
+  "/project/vd-38-interior-2024/30.webp": {
+    "ratio": 0.6667
+  },
+  "/project/vd-38-interior-2024/31.webp": {
+    "ratio": 0.6667
+  },
+  "/project/vd-38-interior-2024/32.webp": {
+    "ratio": 0.6667
+  },
+  "/project/vd-38-interior-2024/33.webp": {
+    "ratio": 0.6667
+  },
+  "/project/vd-38-interior-2024/34.webp": {
+    "ratio": 0.6667
+  },
+  "/project/vd-38-interior-2024/35.webp": {
+    "ratio": 0.6667
+  },
+  "/project/vd-38-interior-2024/36.webp": {
+    "ratio": 0.6667
+  },
+  "/project/vd-38-interior-2024/37.webp": {
+    "ratio": 0.6667
+  },
+  "/project/vd-38-interior-2024/38.webp": {
+    "ratio": 1.5,
+    "large": true
+  },
+  "/project/vd-38-interior-2024/39.webp": {
+    "ratio": 0.6667
+  },
+  "/project/vd-38-interior-2024/4.webp": {
+    "ratio": 0.6667
+  },
+  "/project/vd-38-interior-2024/40.webp": {
+    "ratio": 0.6667
+  },
+  "/project/vd-38-interior-2024/41.webp": {
+    "ratio": 0.6667
+  },
+  "/project/vd-38-interior-2024/42.webp": {
+    "ratio": 1.5,
+    "large": true
+  },
+  "/project/vd-38-interior-2024/43.webp": {
+    "ratio": 0.6667
+  },
+  "/project/vd-38-interior-2024/44.webp": {
+    "ratio": 0.6667
+  },
+  "/project/vd-38-interior-2024/45.webp": {
+    "ratio": 0.6667
+  },
+  "/project/vd-38-interior-2024/46.webp": {
+    "ratio": 0.6667
+  },
+  "/project/vd-38-interior-2024/47.webp": {
+    "ratio": 0.6667
+  },
+  "/project/vd-38-interior-2024/48.webp": {
+    "ratio": 0.6667
+  },
+  "/project/vd-38-interior-2024/5.webp": {
+    "ratio": 0.6667
+  },
+  "/project/vd-38-interior-2024/6.webp": {
+    "ratio": 0.6667
+  },
+  "/project/vd-38-interior-2024/7.webp": {
+    "ratio": 1.5,
+    "large": true
+  },
+  "/project/vd-38-interior-2024/8.webp": {
+    "ratio": 0.6667
+  },
+  "/project/vd-38-interior-2024/9.webp": {
+    "ratio": 0.6667
+  }
+}

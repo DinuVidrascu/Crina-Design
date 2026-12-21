@@ -19,6 +19,7 @@ const Navbar = () => {
   const navLinks = [
     { to: '/', name: t.nav.home },
     { to: '/proiecte', name: t.nav.portfolio },
+    { to: '/servicii', name: t.nav.services },
     { to: '/contact', name: t.nav.contact },
   ];
 
@@ -43,7 +44,7 @@ const Navbar = () => {
               >
                 {name}
                 <span
-                  className={`absolute bottom-0 left-0 h-0.5 bg-gray-100 transition-all duration-300 ${basePath === to ? 'w-full' : 'w-0 hover:w-full'
+                  className={`absolute bottom-0 left-0 h-0.5 bg-accent transition-all duration-300 ${basePath === to ? 'w-full' : 'w-0 hover:w-full'
                     }`}
                 />
               </Link>
@@ -88,7 +89,7 @@ const Navbar = () => {
             key={to}
             to={localize(to)}
             onClick={() => setIsOpen(false)}
-            className={`text-2xl font-semibold text-gray-200 hover:text-white transition-colors ${basePath === to ? 'text-white' : ''
+            className={`text-2xl font-semibold hover:text-white transition-colors ${basePath === to ? 'text-accent' : 'text-gray-200'
               }`}
           >
             {name}

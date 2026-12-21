@@ -14,3 +14,17 @@ html {
 body {
   @apply font-montserrat;
 }
+
+/* Titles. lining-nums keeps the digits in names like VD-38 at full height */
+@layer base {
+  h1, h2, h3 {
+    @apply font-display lining-nums;
+  }
+}
+
+/* The site's one button style */
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 px-8 py-3 rounded-full border border-gray-400 font-semibold text-white text-center transition-colors duration-300 hover:bg-accent hover:border-accent hover:text-[#1f1c1b] focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-4 focus-visible:ring-offset-[#1f1c1b];
+  }
+}

@@ -1,72 +1,16 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
 import projects from '../data/projects';
-import ProjectDetails from '../components/ProjectDetails';
+import ProjectGallery from '../components/ProjectGallery';
+import ProjectHero from '../components/ProjectHero';
 import Footer from '../components/Footer';
 import { useI18n } from '../i18n';
 import usePageMeta from '../i18n/usePageMeta';
 import Modal from 'react-modal';
+import { FiChevronUp } from 'react-icons/fi';
 import NotFound from './NotFound';
-import { galleryThumb, thumbSrcSet } from '../utils/thumbs';
 
 Modal.setAppElement('#root');
-
-// LazyImage with blur effect until loaded
-const LazyImage = ({ src, alt, onClick }) => {
-  const [isVisible, setIsVisible] = useState(false);
-  const [loaded, setLoaded] = useState(false);
-  const imgRef = useRef();
-
-  useEffect(() => {
-    const ref = imgRef.current;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.1 }
-    );
-    if (ref) observer.observe(ref);
-    return () => ref && observer.unobserve(ref);
-  }, []);
-
-  return (
-    <div ref={imgRef} className="mb-6 relative">
-      {!isVisible && (
-        <div className="w-full h-[300px] bg-gray-800 rounded-xl animate-pulse" />
-      )}
-      {isVisible && (
-        <button type="button" onClick={onClick} className="block w-full rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-white">
-        <img
-          src={`${galleryThumb(src)}-800.webp`}
-          srcSet={thumbSrcSet(galleryThumb(src))}
-          sizes="(max-width: 640px) 50vw, 480px"
-          alt={alt}
-          loading="lazy"
-          onLoad={() => setLoaded(true)}
-          className={`w-full h-32 sm:h-64 md:h-80 object-cover rounded-xl cursor-pointer transition-all duration-300 transform hover:scale-105 hover:shadow-xl ${loaded ? 'filter-none' : 'blur-lg'}`}
-        />
-        </button>
-      )}
-    </div>
-  );
-};
-
-// Gallery motion variants
-const galleryVariants = {
-  hidden: {},
-  visible: {
-    transition: { staggerChildren: 0.05, when: 'beforeChildren' }
-  }
-};
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 30 },
-  visible: { opacity: 1, y: 0 }
-};
 
 const ProjectPage = () => {
   const { slug } = useParams();
@@ -86,6 +30,14 @@ const ProjectPage = () => {
   const [photoIndex, setPhotoIndex] = useState(0);
   const [zoomed, setZoomed] = useState(false);
   const touchStartX = useRef(null);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const update = () => setScrolled(window.scrollY > 600);
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    return () => window.removeEventListener('scroll', update);
+  }, []);
 
   const showPhoto = (index) => {
     setPhotoIndex((index + imageCount) % imageCount);
@@ -134,47 +86,14 @@ const ProjectPage = () => {
   return (
     <>
       {/* Main content */}
-      <div className="bg-[#1f1f1f] text-white flex-grow">
+      <div className="bg-[#1F1C1B] text-white flex-grow">
         <main>
-        {/* Back link */}
-        <div className="p-8 max-w-6xl mx-auto">
-          <Link to={to('/proiecte')} className="inline-flex items-center gap-2 text-sm font-medium text-white bg-[#2b2b2b] border border-gray-300 hover:bg-[#444444] rounded-xl px-6 py-3 shadow-lg transform hover:scale-105 transition">
-            <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 19l-7-7 7-7" />
-            </svg>
-            {t.project.back}
-          </Link>
-        </div>
+        <ProjectHero project={project} />
 
-        {/* Title & description */}
-        <div className="p-8 max-w-6xl mx-auto">
-          <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }} className="text-4xl font-bold mb-3 text-center text-gray-100">
-            {project.title}
-          </motion.h1>
-          <ProjectDetails project={project} className="justify-center gap-x-5 gap-y-1 mb-8" />
-          {project.description && (
-            <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.2 }} className="text-lg text-gray-400 mb-8">
-              {project.description}
-            </motion.p>
-          )}
+        <div className="px-4 sm:px-8 pt-8 sm:pt-12 pb-12 max-w-6xl mx-auto">
+          {project.description && <p className="max-w-3xl text-lg text-gray-300 leading-relaxed mb-10">{project.description}</p>}
 
-          {/* Animated gallery */}
-          <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-6">
-            {project.images.map((src, idx) => (
-              <motion.div 
-                key={idx} 
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true, amount: 0.05 }}
-                variants={itemVariants}
-                transition={{ duration: 0.5, delay: (idx % 4) * 0.1 }}
-                className="relative w-full h-full"
-              >
-                <LazyImage src={src} alt={`${project.title} - ${t.project.image} ${idx + 1}`} onClick={() => { showPhoto(idx); setIsOpen(true); }} />
-                {project.imageTitles?.[idx] && <p className="text-sm text-center mt-2 text-gray-300">{project.imageTitles[idx]}</p>}
-              </motion.div>
-            ))}
-          </div>
+          <ProjectGallery project={project} onOpen={(index) => { showPhoto(index); setIsOpen(true); }} />
 
           {/* Modal lightbox */}
           <Modal contentLabel={project.title} isOpen={isOpen} onRequestClose={closeModal} style={customStyles} shouldCloseOnOverlayClick>
@@ -195,34 +114,39 @@ const ProjectPage = () => {
         </div>
 
         {/* Project Navigation */}
-        <div className="max-w-6xl mx-auto px-8 mb-16 flex flex-col sm:flex-row justify-between items-center border-t border-gray-700 pt-8 gap-4">
-          <Link to={to(`/project/${prevProject?.slug}`)} className="group flex items-center justify-between sm:justify-start gap-4 w-full sm:w-auto p-4 bg-[#2b2b2b] hover:bg-[#3a3a3a] rounded-xl transition-all duration-300 shadow-md hover:shadow-xl">
-            <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 text-gray-400 group-hover:-translate-x-1 group-hover:text-white transition-all order-1 sm:order-none" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <div className="max-w-6xl mx-auto px-4 sm:px-8 mb-8 flex flex-col sm:flex-row justify-between items-center border-t border-gray-700 pt-8 gap-4">
+          <Link to={to(`/project/${prevProject?.slug}`)} className="group flex items-center justify-between sm:justify-start gap-4 w-full sm:w-auto px-6 py-4 bg-[#262322] hover:bg-[#332f2d] rounded-3xl transition-colors duration-300">
+            <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 text-gray-400 group-hover:-translate-x-1 group-hover:text-accent transition-all order-1 sm:order-none" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 19l-7-7 7-7" />
             </svg>
             <div className="flex flex-col text-right sm:text-left order-2 sm:order-none flex-grow">
               <span className="text-xs text-gray-400 uppercase tracking-wider mb-1 font-semibold">{t.project.previous}</span>
-              <span className="font-bold text-gray-200 group-hover:text-white transition-colors truncate max-w-[200px] sm:max-w-xs">{prevProject?.title}</span>
+              <span className="font-display lining-nums text-lg text-gray-200 group-hover:text-white transition-colors truncate max-w-[200px] sm:max-w-xs">{prevProject?.title}</span>
             </div>
           </Link>
 
-          <Link to={to(`/project/${nextProject?.slug}`)} className="group flex items-center justify-between sm:justify-end gap-4 w-full sm:w-auto p-4 bg-[#2b2b2b] hover:bg-[#3a3a3a] rounded-xl transition-all duration-300 shadow-md hover:shadow-xl">
+          <Link to={to(`/project/${nextProject?.slug}`)} className="group flex items-center justify-between sm:justify-end gap-4 w-full sm:w-auto px-6 py-4 bg-[#262322] hover:bg-[#332f2d] rounded-3xl transition-colors duration-300">
             <div className="flex flex-col text-left sm:text-right flex-grow">
               <span className="text-xs text-gray-400 uppercase tracking-wider mb-1 font-semibold">{t.project.next}</span>
-              <span className="font-bold text-gray-200 group-hover:text-white transition-colors truncate max-w-[200px] sm:max-w-xs">{nextProject?.title}</span>
+              <span className="font-display lining-nums text-lg text-gray-200 group-hover:text-white transition-colors truncate max-w-[200px] sm:max-w-xs">{nextProject?.title}</span>
             </div>
-            <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 text-gray-400 group-hover:translate-x-1 group-hover:text-white transition-all" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 text-gray-400 group-hover:translate-x-1 group-hover:text-accent transition-all" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7" />
             </svg>
           </Link>
         </div>
+        {/* Sticky, not fixed: it stops above the footer instead of covering it */}
+        <div className="sticky bottom-6 z-10 flex justify-end px-4 sm:px-8 pointer-events-none">
+          <button
+            type="button"
+            aria-label={t.project.backToTop}
+            onClick={scrollToTop}
+            className={`p-4 rounded-full bg-[#332f2d] text-white shadow-xl hover:bg-accent hover:text-[#1f1c1b] transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-white ${scrolled ? 'pointer-events-auto' : 'opacity-0 invisible'}`}
+          >
+            <FiChevronUp aria-hidden="true" className="text-2xl" />
+          </button>
+        </div>
         </main>
-        {/* Scroll to top button */}
-        <motion.button type="button" aria-label={t.project.backToTop} onClick={scrollToTop} initial={{ opacity: 1 }} animate={{ opacity: 1 }} transition={{ duration: 1 }} className="fixed bottom-8 right-8 p-4 rounded-full bg-gradient-to-r from-[#2b2b2b] to-[#3a3a3a] backdrop-blur-md text-white shadow-xl hover:scale-110 transition-transform duration-300">
-          <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7-7-7 7" />
-          </svg>
-        </motion.button>
 
         <Footer />
       </div>

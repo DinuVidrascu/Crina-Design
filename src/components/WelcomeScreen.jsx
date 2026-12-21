@@ -36,7 +36,7 @@ const WelcomeScreen = ({ opening, onOpen, onDone }) => {
       type="button"
       onClick={onOpen}
       aria-label={`${t.welcome.text}. ${t.welcome.enter}`}
-      className={`group fixed inset-0 z-[2000] w-full overflow-hidden text-white font-light text-[clamp(1.5rem,7vw,5rem)] leading-none focus:outline-none ${opening ? 'pointer-events-none' : 'cursor-pointer'}`}
+      className={`group fixed inset-0 z-[2000] w-full overflow-hidden text-white font-display text-[clamp(1.5rem,7vw,5rem)] leading-none focus:outline-none ${opening ? 'pointer-events-none' : 'cursor-pointer'}`}
     >
       <motion.span
         className={`${DOOR} left-0 border-r border-white/10`}
@@ -57,7 +57,7 @@ const WelcomeScreen = ({ opening, onOpen, onDone }) => {
       <span
         className={`absolute inset-x-0 bottom-[18%] flex justify-center transition-opacity duration-300 ${opening ? 'opacity-0' : 'opacity-100'}`}
       >
-        <span className="bg-[#1f1c1b] px-4 py-2 text-xs font-normal uppercase tracking-[0.3em] text-gray-400 transition-colors duration-300 group-hover:text-white group-focus-visible:text-white">
+        <span className="bg-[#1f1c1b] px-4 py-2 font-montserrat text-xs uppercase tracking-[0.3em] text-gray-400 transition-colors duration-300 group-hover:text-white group-focus-visible:text-white">
           {t.welcome.enter}
         </span>
       </span>

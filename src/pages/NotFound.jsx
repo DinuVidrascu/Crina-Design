@@ -21,7 +21,7 @@ const NotFound = () => {
         >
           {/* 404 number */}
           <motion.h1
-            className="text-[10rem] md:text-[14rem] font-extrabold leading-none bg-clip-text text-transparent bg-gradient-to-b from-gray-200 to-gray-600 select-none"
+            className="text-[10rem] md:text-[14rem] font-medium leading-none bg-clip-text text-transparent bg-gradient-to-b from-gray-200 to-gray-600 select-none"
             initial={{ opacity: 0, scale: 0.8 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.5, ease: 'easeOut' }}
@@ -56,7 +56,7 @@ const NotFound = () => {
           >
             <Link
               to={to('/')}
-              className="inline-block px-8 py-3 bg-[#2b2b2b] border border-gray-600 rounded-full font-semibold text-white hover:bg-[#3a3a3a] hover:border-gray-400 transition-all duration-300"
+              className="btn"
             >
               ← {t.notFound.back}
             </Link>

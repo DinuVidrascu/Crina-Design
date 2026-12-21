@@ -25,7 +25,7 @@ const seoFiles = (origin) => ({
       emit('robots.txt', robots);
       return;
     }
-    const pages = ['/', '/proiecte', '/contact', ...projects.map((p) => `/project/${p.slug}`)];
+    const pages = ['/', '/proiecte', '/servicii', '/contact', ...projects.map((p) => `/project/${p.slug}`)];
     const link = (hreflang, page, lang) =>
       `<xhtml:link rel="alternate" hreflang="${hreflang}" href="${origin}${localizePath(lang, page)}"/>`;
     const urls = pages.flatMap((page) => {

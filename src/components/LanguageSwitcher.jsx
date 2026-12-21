@@ -19,7 +19,7 @@ const LanguageSwitcher = () => {
           {l}
           <span
             aria-hidden="true"
-            className={`absolute bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-white transition-opacity duration-300 ${l === lang ? 'opacity-100' : 'opacity-0'}`}
+            className={`absolute bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-accent transition-opacity duration-300 ${l === lang ? 'opacity-100' : 'opacity-0'}`}
           />
         </Link>
       ))}

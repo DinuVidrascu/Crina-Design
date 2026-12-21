@@ -9,6 +9,7 @@ import WelcomeScreen from './components/WelcomeScreen';
 const Home = lazy(() => import('./pages/Home'));
 const ProjectPage = lazy(() => import('./pages/ProjectPage'));
 const ProjectList = lazy(() => import('./pages/ProjectList'));
+const Services = lazy(() => import('./pages/Services'));
 const Contact = lazy(() => import('./pages/Contact'));
 const NotFound = lazy(() => import('./pages/NotFound'));
 
@@ -67,6 +68,7 @@ const App = () => {
               <Route path={localizePath(lang, '/')} element={<Home />} />
               <Route path={localizePath(lang, '/proiecte')} element={<ProjectList />} />
               <Route path={localizePath(lang, '/project/:slug')} element={<ProjectPage />} />
+              <Route path={localizePath(lang, '/servicii')} element={<Services />} />
               <Route path={localizePath(lang, '/contact')} element={<Contact />} />
             </React.Fragment>
           ))}

@@ -1,8 +1,10 @@
 // All visible site text, per language. Keep the same keys in every language.
+import services from './services';
+
 const translations = {
   ro: {
     welcome: { text: 'Bine ai venit', enter: 'Intră' },
-    nav: { home: 'Acasă', portfolio: 'Portofoliu', contact: 'Contact', toggle: 'Deschide sau închide meniul', languages: 'Limba site-ului' },
+    nav: { home: 'Acasă', portfolio: 'Portofoliu', services: 'Servicii', contact: 'Contact', toggle: 'Deschide sau închide meniul', languages: 'Limba site-ului' },
     footer: { email: 'Email', phone: 'Tel', rights: 'Toate drepturile rezervate.' },
     home: {
       metaTitle: 'Vidrașcu Crina — Designer de interior',
@@ -13,10 +15,12 @@ const translations = {
       featured: 'Din portofoliu',
       allProjects: 'Toate proiectele',
     },
+    services: services.ro,
     portfolio: {
       metaTitle: 'Portofoliu — Vidrașcu Crina',
       metaDescription: 'Proiecte de design interior și exterior realizate de Vidrașcu Crina: apartamente, case, saloane și spații comerciale.',
       heading: 'Proiectele mele',
+      all: 'Toate',
     },
     projectCategories: { residential: 'Rezidențial', commercial: 'Comercial', office: 'Oficiu', horeca: 'HoReCa' },
     projectTypes: {
@@ -66,7 +70,7 @@ const translations = {
 
   ru: {
     welcome: { text: 'Добро пожаловать', enter: 'Войти' },
-    nav: { home: 'Главная', portfolio: 'Портфолио', contact: 'Контакты', toggle: 'Открыть или закрыть меню', languages: 'Язык сайта' },
+    nav: { home: 'Главная', portfolio: 'Портфолио', services: 'Услуги', contact: 'Контакты', toggle: 'Открыть или закрыть меню', languages: 'Язык сайта' },
     footer: { email: 'Эл. почта', phone: 'Тел.', rights: 'Все права защищены.' },
     home: {
       metaTitle: 'Vidrașcu Crina — дизайнер интерьеров',
@@ -77,10 +81,12 @@ const translations = {
       featured: 'Из портфолио',
       allProjects: 'Все проекты',
     },
+    services: services.ru,
     portfolio: {
       metaTitle: 'Портфолио — Vidrașcu Crina',
       metaDescription: 'Проекты дизайна интерьеров и экстерьеров от Vidrașcu Crina: квартиры, дома, салоны и коммерческие помещения.',
       heading: 'Мои проекты',
+      all: 'Все',
     },
     projectCategories: { residential: 'Жилой', commercial: 'Коммерческий', office: 'Офис', horeca: 'HoReCa' },
     projectTypes: {
@@ -130,7 +136,7 @@ const translations = {
 
   en: {
     welcome: { text: 'Welcome', enter: 'Enter' },
-    nav: { home: 'Home', portfolio: 'Portfolio', contact: 'Contact', toggle: 'Toggle menu', languages: 'Site language' },
+    nav: { home: 'Home', portfolio: 'Portfolio', services: 'Services', contact: 'Contact', toggle: 'Toggle menu', languages: 'Site language' },
     footer: { email: 'Email', phone: 'Tel', rights: 'All rights reserved.' },
     home: {
       metaTitle: 'Vidrașcu Crina — Interior Designer',
@@ -141,10 +147,12 @@ const translations = {
       featured: 'From the portfolio',
       allProjects: 'All projects',
     },
+    services: services.en,
     portfolio: {
       metaTitle: 'Portfolio — Vidrașcu Crina',
       metaDescription: 'Interior and exterior design projects by Vidrașcu Crina: apartments, houses, salons and commercial spaces.',
       heading: 'My Projects',
+      all: 'All',
     },
     projectCategories: { residential: 'Residential', commercial: 'Commercial', office: 'Office', horeca: 'HoReCa' },
     projectTypes: {

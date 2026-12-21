@@ -46,7 +46,7 @@ const Home = () => {
           >
             <motion.h1
               variants={itemVariants}
-              className="text-4xl md:text-5xl font-extrabold mb-2 pb-[0.2em] bg-clip-text text-transparent bg-gradient-to-r from-gray-100 to-gray-300"
+              className="text-5xl md:text-6xl font-medium mb-2 pb-[0.2em] bg-clip-text text-transparent bg-gradient-to-r from-gray-100 to-gray-300"
             >
               Vidrașcu Crina
             </motion.h1>
@@ -59,7 +59,7 @@ const Home = () => {
             <motion.div variants={itemVariants}>
               <Link
                 to={to('/proiecte')}
-                className="inline-block px-8 py-3 bg-[#1f1f1f] rounded-full font-semibold text-white hover:opacity-60 transition border"
+                className="btn"
               >
                 {t.home.cta}
               </Link>
@@ -87,7 +87,7 @@ const Home = () => {
 
       {/* Selected work */}
       <section aria-labelledby="featured-heading" className="max-w-6xl mx-auto px-6 pt-4 pb-12">
-        <h2 id="featured-heading" className="text-3xl font-extrabold mb-8 text-gray-100 text-center md:text-left">
+        <h2 id="featured-heading" className="text-3xl sm:text-4xl font-medium mb-8 text-gray-100 text-center md:text-left">
           {t.home.featured}
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -98,7 +98,7 @@ const Home = () => {
         <div className="mt-10 text-center">
           <Link
             to={to('/proiecte')}
-            className="inline-block px-8 py-3 bg-[#1f1f1f] rounded-full font-semibold text-white hover:opacity-60 transition border"
+            className="btn"
           >
             {t.home.allProjects}
           </Link>

@@ -6,11 +6,13 @@
 //   location: { ro: 'Nisa, Franța', ru: 'Ницца, Франция', en: 'Nice, France' }
 //   area:     square metres, just the number: 127
 //   year:     2025
+// hero = number of the photo at the top of the project page, a wide one if possible (default 1)
 // The names of categories and types are in src/i18n/translations.js
 const projects = [
    {
       title: "VD-38 Interior",
       slug: "vd-38-interior-2024",
+      hero: 7,
       category: 'residential',
       type: 'house',
       location: null,
@@ -73,6 +75,7 @@ const projects = [
    {
       title: "VD-38 Exterior",
       slug: "vd-38-Exterior-2024",
+      hero: 5,
       category: 'residential',
       type: 'exterior',
       location: null,
@@ -133,6 +136,7 @@ const projects = [
    {
       title: "AP-1243",
       slug: "ap-1243-2023",
+      hero: 8,
       category: 'residential',
       type: 'apartment',
       location: null,
@@ -242,6 +246,7 @@ const projects = [
    {
       title: "DS Moscow",
       slug: "ds-moscow",
+      hero: 2,
       category: 'residential',
       type: 'kidsRoom',
       location: { ro: 'Moscova, Rusia', ru: 'Москва, Россия', en: 'Moscow, Russia' },

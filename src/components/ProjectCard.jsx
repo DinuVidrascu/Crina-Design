@@ -31,7 +31,7 @@ const ProjectCard = ({ project, large = false }) => {
       </div>
 
       <div className="px-1 pt-3 sm:pt-4">
-        <Title className={`font-semibold text-white transition-colors group-hover:text-gray-300 ${large ? 'text-xl' : 'text-sm sm:text-2xl'}`}>
+        <Title className={`font-medium text-white transition-colors group-hover:text-accent ${large ? 'text-2xl' : 'text-lg leading-snug sm:text-3xl'}`}>
           {project.title}
         </Title>
         <ProjectDetails

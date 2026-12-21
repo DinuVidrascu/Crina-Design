@@ -18,7 +18,7 @@ const Footer = () => {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Instagram"
-            className="p-2 hover:text-white transition transform hover:scale-110"
+            className="p-2 hover:text-accent transition transform hover:scale-110"
           >
             <FaInstagram aria-hidden="true" />
           </a>
@@ -27,7 +27,7 @@ const Footer = () => {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Behance"
-            className="p-2 hover:text-white transition transform hover:scale-110"
+            className="p-2 hover:text-accent transition transform hover:scale-110"
           >
             <FaBehance aria-hidden="true" />
           </a>
@@ -36,10 +36,10 @@ const Footer = () => {
         {/* Contact info */}
         <div className="flex flex-col md:flex-row text-sm leading-relaxed md:space-x-6 text-center md:text-left">
           <p>
-            {t.footer.email}: <a href={composeUrl()} {...emailTarget} className="hover:text-white">{EMAIL}</a>
+            {t.footer.email}: <a href={composeUrl()} {...emailTarget} className="hover:text-accent">{EMAIL}</a>
           </p>
           <p>
-            {t.footer.phone}: <a href="tel:+37360535665" className="hover:text-white">+373 60 535 665</a>
+            {t.footer.phone}: <a href="tel:+37360535665" className="hover:text-accent">+373 60 535 665</a>
           </p>
         </div>
 
