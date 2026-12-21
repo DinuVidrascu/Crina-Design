@@ -1,7 +1,10 @@
 import React from 'react';
 import { FaInstagram, FaBehance, } from 'react-icons/fa';
+import { useI18n } from '../i18n';
 
 const Footer = () => {
+  const { t } = useI18n();
+
   return (
     <footer className="bg-[#1f1f1f] text-gray-300 py-6 mt-12">
       <div className="max-w-6xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center text-center md:text-left gap-6">
@@ -12,33 +15,35 @@ const Footer = () => {
             href="https://www.instagram.com/crina_vidrascu?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw=="
             target="_blank"
             rel="noopener noreferrer"
-            className="hover:text-white transition transform hover:scale-110"
+            aria-label="Instagram"
+            className="p-2 hover:text-white transition transform hover:scale-110"
           >
-            <FaInstagram />
+            <FaInstagram aria-hidden="true" />
           </a>
           <a
             href="https://www.behance.net/crinahirjau"
             target="_blank"
             rel="noopener noreferrer"
-            className="hover:text-white transition transform hover:scale-110"
+            aria-label="Behance"
+            className="p-2 hover:text-white transition transform hover:scale-110"
           >
-            <FaBehance />
+            <FaBehance aria-hidden="true" />
           </a>
         </div>
 
         {/* Contact info */}
         <div className="flex flex-col md:flex-row text-sm leading-relaxed md:space-x-6 text-center md:text-left">
           <p>
-            Email: <a href="mailto:crinavidrascu1907@gmail.com" className="hover:text-white">crinavidrascu1907@gmail.com</a>
+            {t.footer.email}: <a href="mailto:crinavidrascu1907@gmail.com" className="hover:text-white">crinavidrascu1907@gmail.com</a>
           </p>
           <p>
-            Tel: <a href="tel:+37360176165" className="hover:text-white">+373 60 176 165</a>
+            {t.footer.phone}: <a href="tel:+37360535665" className="hover:text-white">+373 60 535 665</a>
           </p>
         </div>
 
         {/* Copyright */}
         <div className="text-sm">
-          &copy; {new Date().getFullYear()} Vidrascu Crina. All rights reserved.
+          &copy; {new Date().getFullYear()} Vidrașcu Crina. {t.footer.rights}
         </div>
       </div>
     </footer>
