@@ -10,6 +10,7 @@ import { composeUrl, usesMailApp } from '../utils/email';
 
 // Used for WhatsApp, Viber and Telegram
 const CHAT_NUMBER = '37360535665'; // international format, digits only
+const PHONE = '+373 60 535 665';
 const CHAT_BUTTON = 'btn w-full !px-3 text-sm';
 
 const Contact = () => {
@@ -18,39 +19,42 @@ const Contact = () => {
   const location = useLocation(); // a package chosen on the Services page fills in the message
   const [form, setForm] = useState({ name: '', message: location.state?.message ?? '' });
   const [textCopied, setTextCopied] = useState(false);
+  const [opened, setOpened] = useState(null); // the app chosen last
 
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
 
-  const chatText = (formElement) => {
-    const { name, message } = formElement.elements;
-    if (!name.reportValidity() || !message.reportValidity()) return null;
-    return t.contact.chatMessage(form);
-  };
+  const text = t.contact.chatMessage(form);
+  const encoded = encodeURIComponent(text);
+  const inNewTab = { target: '_blank', rel: 'noopener noreferrer' };
 
-  // Opens the app with the message filled in; the visitor sends it from there.
-  // Some versions ignore the prefilled text, so it is also copied for pasting.
-  const openChat = (e, buildUrl, target = '_blank') => {
-    const text = chatText(e.currentTarget.form ?? e.currentTarget);
-    if (!text) return;
-    // Start copying before opening: afterwards this page may lose focus
+  // Plain links rather than window.open, which pop-up blockers stop silently
+  const apps = [
+    { name: 'WhatsApp', Icon: FaWhatsapp, href: `https://wa.me/${CHAT_NUMBER}?text=${encoded}`, attrs: inNewTab },
+    { name: 'Viber', Icon: FaViber, href: `viber://chat?number=%2B${CHAT_NUMBER}&draft=${encoded}`, needsApp: true },
+    { name: 'Telegram', Icon: FaTelegramPlane, href: `https://t.me/+${CHAT_NUMBER}?text=${encoded}`, attrs: inNewTab },
+    {
+      name: 'Gmail',
+      Icon: SiGmail,
+      href: composeUrl({ subject: t.contact.emailSubject(form), body: text }),
+      attrs: usesMailApp() ? {} : inNewTab,
+    },
+  ];
+  const openedApp = apps.find(({ name }) => name === opened);
+
+  // The visitor sends the message from the app. Some versions ignore the
+  // prefilled text, so it is also copied for pasting.
+  const handleOpen = (e, name) => {
+    if (!e.currentTarget.closest('form').reportValidity()) {
+      e.preventDefault();
+      return;
+    }
+    setOpened(name);
     navigator.clipboard?.writeText(text).then(
       () => setTextCopied(true),
       () => setTextCopied(false)
     );
-    window.open(buildUrl(encodeURIComponent(text), text), target, target === '_blank' ? 'noopener,noreferrer' : undefined);
-  };
-
-  const handleWhatsApp = (e) => openChat(e, (text) => `https://wa.me/${CHAT_NUMBER}?text=${text}`);
-  const handleTelegram = (e) => openChat(e, (text) => `https://t.me/+${CHAT_NUMBER}?text=${text}`);
-  const handleViber = (e) =>
-    openChat(e, (text) => `viber://chat?number=%2B${CHAT_NUMBER}&draft=${text}`, '_self');
-
-  const handleGmail = (e) => {
-    e.preventDefault();
-    const subject = t.contact.emailSubject(form);
-    openChat(e, (_, body) => composeUrl({ subject, body }), usesMailApp() ? '_self' : '_blank');
   };
 
   return (
@@ -71,7 +75,7 @@ const Contact = () => {
             {t.contact.heading}
           </motion.h1>
           <motion.form
-            onSubmit={handleGmail}
+            onSubmit={(e) => e.preventDefault()}
             className="space-y-5"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -120,26 +124,24 @@ const Contact = () => {
             >
               <p id="chat-lead" className="mb-2 text-sm font-semibold text-gray-300">{t.contact.chatLead}</p>
               <div role="group" aria-labelledby="chat-lead" className="grid grid-cols-2 gap-3">
-                <button type="button" onClick={handleWhatsApp} className={CHAT_BUTTON}>
-                  <FaWhatsapp aria-hidden="true" className="text-xl" />
-                  WhatsApp
-                </button>
-                <button type="button" onClick={handleViber} className={CHAT_BUTTON}>
-                  <FaViber aria-hidden="true" className="text-xl" />
-                  Viber
-                </button>
-                <button type="button" onClick={handleTelegram} className={CHAT_BUTTON}>
-                  <FaTelegramPlane aria-hidden="true" className="text-xl" />
-                  Telegram
-                </button>
-                <button type="submit" className={CHAT_BUTTON}>
-                  <SiGmail aria-hidden="true" className="text-xl" />
-                  Gmail
-                </button>
+                {apps.map(({ name, Icon, href, attrs }) => (
+                  <a key={name} href={href} {...attrs} onClick={(e) => handleOpen(e, name)} className={CHAT_BUTTON}>
+                    <Icon aria-hidden="true" className="text-xl" />
+                    {name}
+                  </a>
+                ))}
               </div>
-              <p role="status" className="mt-2 text-xs text-center text-gray-400">
-                {textCopied ? t.contact.textCopied : t.contact.chatHint}
-              </p>
+              <div role="status" className="mt-3 space-y-1 text-xs text-center text-gray-400">
+                <p>{openedApp && textCopied ? t.contact.textCopied : t.contact.chatHint}</p>
+                {openedApp && (
+                  <p>
+                    {t.contact.notOpened(openedApp.name)}{' '}
+                    <a href={openedApp.needsApp ? `tel:+${CHAT_NUMBER}` : openedApp.href} className="font-semibold text-accent underline underline-offset-2">
+                      {openedApp.needsApp ? PHONE : t.contact.openHere}
+                    </a>
+                  </p>
+                )}
+              </div>
             </motion.div>
           </motion.form>
         </motion.div>

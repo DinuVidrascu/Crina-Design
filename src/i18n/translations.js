@@ -57,8 +57,10 @@ const translations = {
       emailSubject: ({ name }) => `Mesaj de pe site — ${name}`,
       chatHint: 'Se deschide aplicația cu mesajul pregătit.',
       textCopied: 'Mesajul a fost copiat. Dacă nu apare în aplicație, lipește-l în conversație.',
+      notOpened: (app) => (app === 'Viber' ? 'Nu ai Viber pe acest dispozitiv? Numărul meu este' : `Nu s-a deschis ${app}?`),
+      openHere: 'Deschide aici',
       chatMessage: ({ name, message }) =>
-        `Bună ziua, Crina! Vă scriu de pe site. Mă numesc ${name}.\n\n${message}`,
+        `Bună, Crina! Sunt ${name} și am nevoie de ajutor cu un proiect.\n\n${message}`,
     },
     notFound: {
       metaTitle: 'Pagina nu a fost găsită — Vidrașcu Crina',
@@ -123,8 +125,10 @@ const translations = {
       emailSubject: ({ name }) => `Сообщение с сайта — ${name}`,
       chatHint: 'Откроется приложение с готовым сообщением.',
       textCopied: 'Сообщение скопировано. Если его нет в приложении, вставьте его в чат.',
+      notOpened: (app) => (app === 'Viber' ? 'Нет Viber на этом устройстве? Мой номер' : `${app} не открылся?`),
+      openHere: 'Открыть здесь',
       chatMessage: ({ name, message }) =>
-        `Здравствуйте, Крина! Пишу вам с сайта. Меня зовут ${name}.\n\n${message}`,
+        `Привет, Крина! Меня зовут ${name}, мне нужна помощь с проектом.\n\n${message}`,
     },
     notFound: {
       metaTitle: 'Страница не найдена — Vidrașcu Crina',
@@ -189,8 +193,10 @@ const translations = {
       emailSubject: ({ name }) => `Message from the website — ${name}`,
       chatHint: 'The app opens with your message prepared.',
       textCopied: 'Your message was copied. If it is not in the app, paste it into the chat.',
+      notOpened: (app) => (app === 'Viber' ? 'No Viber on this device? My number is' : `Didn’t ${app} open?`),
+      openHere: 'Open it here',
       chatMessage: ({ name, message }) =>
-        `Hello, Crina! I am writing from your website. My name is ${name}.\n\n${message}`,
+        `Hi, Crina! I’m ${name} and I need help with a project.\n\n${message}`,
     },
     notFound: {
       metaTitle: 'Page not found — Vidrașcu Crina',
